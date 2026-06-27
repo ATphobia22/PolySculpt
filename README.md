@@ -1,8 +1,8 @@
 # PolySculpt
 
-**A procedural geometry engine for generative, fractal, and rep-tile 3D forms — built with React Three Fiber, real-time parameter control, and a node-based authoring layer.**
+**A procedural geometry engine for generative, fractal, and rep-tile 3D forms. Built with React Three Fiber, real-time parameter control, and a node-based authoring layer.**
 
-PolySculpt renders mathematically generated solids — fractals, rep-tiles, spirals, lattices — and lets you sculpt them live: depth, scale, symmetry, and color, with direct export to 3D-printable formats or high-resolution wallpapers.
+PolySculpt renders mathematically generated solids, fractals, rep-tiles, spirals, lattices and lets you sculpt them live: depth, scale, symmetry, and color, with direct export to 3D-printable formats or high-resolution wallpapers.
 
 ---
 
