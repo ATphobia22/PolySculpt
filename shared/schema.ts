@@ -1,17 +1,20 @@
-import { pgTable, text, serial, integer, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, jsonb, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
+export const presets = pgTable("presets", {
   id: serial("id").primaryKey(),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+  name: text("name").notNull(),
+  shape: text("shape").notNull(),
+  params: jsonb("params").notNull(), // recursionDepth, scaleFactor, symmetry, colorScheme, etc.
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const insertPresetSchema = createInsertSchema(presets).pick({
+  name: true,
+  shape: true,
+  params: true,
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type InsertPreset = z.infer<typeof insertPresetSchema>;
+export type Preset = typeof presets.$inferSelect;

@@ -55,6 +55,7 @@ export class FractalGenerator {
    * Generate Menger sponge fractal
    */
   static generateMengerSponge(depth: number, scale: number): THREE.BufferGeometry {
+    const safeDepth = Math.min(depth, 4);
     const geometry = new THREE.BufferGeometry();
     const vertices: number[] = [];
     const indices: number[] = [];
@@ -124,7 +125,7 @@ export class FractalGenerator {
       }
     }
 
-    addCube(0, 0, 0, 2 * scale, depth);
+    addCube(0, 0, 0, 2 * scale, safeDepth);
 
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
     geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));

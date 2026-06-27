@@ -1,39 +1,21 @@
-import { users, type User, type InsertUser } from "@shared/schema";
-
-// modify the interface with any CRUD methods
-// you might need
+import { presets, type Preset, type InsertPreset } from "@shared/schema";
+import { db } from "./db";
+import { desc } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: number): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  listPresets(): Promise<Preset[]>;
+  createPreset(preset: InsertPreset): Promise<Preset>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  currentId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.currentId = 1;
+export class DbStorage implements IStorage {
+  async listPresets(): Promise<Preset[]> {
+    return db.select().from(presets).orderBy(desc(presets.createdAt));
   }
 
-  async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createPreset(preset: InsertPreset): Promise<Preset> {
+    const [created] = await db.insert(presets).values(preset).returning();
+    return created;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DbStorage();
