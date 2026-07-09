@@ -1,11 +1,8 @@
-Application failed to respond
-This error appears to be caused by the application.
-
-If this is your project, check out your deploy logs to see what went wrong. Refer to our docs on Fixing Common Errors for help, or reach out over our Help Station.
-
-If you are a visitor, please contact the application owner or try again later.
-
-Request ID:
-rH6xh4NLToKRyoB363j4Ww
-
-Go to Railway
+export default function ParameterControls() {
+  return (
+    <div>
+      <h3>Parameter Controls</h3>
+      {/* TODO: Restore original parameter controls */}
+    </div>
+  );
+}
